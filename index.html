@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081e21">
+  <title>Mosslight · A forest walk by nayuengin</title>
+  <meta name="description" content="Follow a little moth upstream, from the last hour of night to the first light over the valley. An illustrated walk by nayuengin.">
+  <link rel="icon" href="assets/moth.svg">
+  <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <g id="sprig" stroke="currentColor" fill="none" stroke-width="1">
+        <path d="M0 24Q27 28 47 17Q55 12 82 13M12 25Q23 25 28 12M36 22Q52 22 62 26"/>
+        <path fill="currentColor" stroke="none" d="M21 22Q19 12 11 11Q12 18 21 22M25 18Q35 14 34 4Q26 9 25 18M34 22Q43 21 49 32Q39 31 34 22M49 17Q56 17 62 7Q53 8 49 17M60 13Q74 1 86 6Q78 11 60 13M15 25Q24 25 29 30Q21 32 15 25"/>
+        <circle cx="66" cy="27" r="1.6" fill="currentColor"/><circle cx="88" cy="13" r="1"/>
+      </g>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+        <path class="playing" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 46 20">
+        <path d="M2 10h40m-11-7q3 5 12 7-9 2-12 7"/><path fill="currentColor" d="m3 8 3 2-3 2-2-2Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="stage" aria-label="Mosslight, an illustrated forest walk. Scroll or use the arrows to follow the moth.">
+    <section class="shot" id="brook" aria-label="The brook">
+      <div class="world">
+        <img class="base" src="assets/brook.webp" fetchpriority="high" alt="Shafts of sun reach a brook between great mossy cedars.">
+        <div class="title">
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 244 52">
+              <use href="#sprig" transform="translate(92 6) scale(-1 1)"/><use href="#sprig" x="152" y="6"/>
+            </svg>
+            <img src="assets/moth.svg" alt="">
+          </div>
+          <h1>Mosslight</h1>
+        </div>
+        <img class="bank" src="assets/brook-bank.webp" alt="">
+        <img class="leaf" src="assets/brook-leaf.webp" alt="">
+      </div>
+      <div class="entry">
+        <button class="action" data-go="1">Enter the forest</button>
+        <div class="mixer">
+          <button class="mute" aria-label="Unmute sound"><svg aria-hidden="true"><use href="#sound"/></svg><span>Sound off</span></button>
+          <input type="range" aria-label="Forest volume" value="0" max="100">
+        </div>
+      </div>
+    </section>
+    <section class="shot" id="spring" hidden>
+      <div class="world">
+        <img class="base" data-img="spring" alt="A double cascade spills into a clear turquoise pool.">
+        <img class="bank" data-img="spring-bank" alt="">
+        <img class="leaf" data-img="spring-leaf" alt="">
+      </div>
+      <div class="verse">
+        <h2>A drop of sky</h2>
+        <p>A moth dips one wing in the pool. When she lifts it, a little blue comes with her.</p>
+        <button class="next" data-go="2" aria-label="Follow the moth to the hollow"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="shot" id="hollow" hidden>
+      <div class="world">
+        <img class="base" data-img="hollow" alt="A tunnel of interwoven roots opens inside an ancient cedar.">
+        <img class="bank" data-img="hollow-bank" alt="">
+        <img class="leaf" data-img="hollow-leaf" alt="">
+      </div>
+      <div class="verse">
+        <h2>The old tree stirs</h2>
+        <p>She brushes the bark. Deep in the hollow, a hundred tiny lights blink back.</p>
+        <button class="next" data-go="3" aria-label="Step through the hollow"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="shot" id="ford" hidden>
+      <div class="world">
+        <img class="base" data-img="ford" alt="A white stag stands in the shallows, looking our way.">
+        <img class="bank" data-img="ford-bank" alt="">
+        <img class="leaf" data-img="ford-leaf" alt="">
+      </div>
+      <div class="verse">
+        <h2>A crown of wings</h2>
+        <p>One by one, the lights settle on his antlers. He turns toward the ridge.</p>
+        <button class="next" data-go="4" aria-label="Climb to the ridge"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="shot" id="dawn" hidden>
+      <div class="world">
+        <img class="base" data-img="dawn" alt="Sunrise spills over the mist and river far below the trees.">
+        <img class="bank" data-img="dawn-bank" alt="">
+        <img class="leaf" data-img="dawn-leaf" alt="">
+      </div>
+      <div class="verse">
+        <h2>Daybreak, at last</h2>
+        <p>She lets the blue slip from her wing.<br>And there it is, all across the sky.</p>
+        <button class="action" data-go="0">Walk again</button>
+      </div>
+    </section>
+    <img class="wipe" data-img="bough" hidden alt="">
+    <img class="wipe" data-img="trunk" hidden alt="">
+    <img class="wipe" data-img="crown" hidden alt="">
+    <div id="bloom" hidden></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+  </main>
+  <header hidden>
+    <button class="mark" data-go="0" aria-label="Return to the beginning">Mosslight</button>
+    <button id="settings" aria-label="Sound and motion" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+  </header>
+  <dialog aria-labelledby="options">
+    <form method="dialog">
+      <h2 id="options">Sound &amp; motion</h2>
+      <div class="mixer">
+        <button type="button" class="mute" aria-label="Unmute sound"><svg aria-hidden="true"><use href="#sound"/></svg><span>Sound off</span></button>
+        <input type="range" aria-label="Forest volume" value="0" max="100">
+      </div>
+      <label><input type="checkbox" id="still"> Reduce motion</label>
+      <button class="action">Back to the forest</button>
+    </form>
+  </dialog>
+  <div id="stage-loader" role="status">
+    <img src="assets/moth.svg" alt="Loading the forest">
+    <noscript>This walk needs JavaScript. Please enable it and reload.</noscript>
+  </div>
+</body>
+</html>
